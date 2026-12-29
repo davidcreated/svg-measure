@@ -139,7 +139,7 @@ Give the agent these commands and tell it to take every number from `geometry.tx
 
 - Boxes are axis-aligned, so a rotated shape reports the box around it.
 - A live text row's box is the browser's layout box for the line. Its family is whatever the file names, installed or not.
-- Font fitting lays the label out with Pillow. If the design added letter spacing, or kerned differently, the width estimate drifts; the height estimate doesn't depend on spacing, so trust it for spaced-out labels.
+- Font fitting lays the label out with Pillow. Pillow applies the font's kerning only when it is built with libraqm, as the Linux wheels are; elsewhere `svg-inspect` prints a note, and a label with kerned pairs such as "To" or "AV" fits a little small from its width. Letter spacing added in the design shifts the width estimate the same way. The height estimate doesn't depend on spacing, so trust it in both cases.
 - svg-extract doesn't copy gradients or patterns.
 - Both tools need Chrome. They rely on the browser's own layout of the SVG, so CSS, transforms and nested viewports are handled the way a browser handles them.
 

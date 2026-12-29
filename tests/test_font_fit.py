@@ -32,12 +32,22 @@ def outlined(label, size):
     return pen.getCommands()
 
 
+def measured_run(label):
+    rows = geometry_rows(svg(f'<path d="{outlined(label, 16)}" fill="#000"/>', width=300))
+    return rows[0]["w"], rows[0]["h"]
+
+
 @needs_chrome
 @needs_font
-@pytest.mark.parametrize("label", ["Hello", "Create mode", "Total balance"])
+@pytest.mark.parametrize("label", ["Hello", "Create mode"])
 def test_an_outlined_label_fits_back_to_its_font_size(label):
-    rows = geometry_rows(svg(f'<path d="{outlined(label, 16)}" fill="#000"/>', width=300))
-    glyph_run = rows[0]
-    from_width, from_height = fit_size(FONT, label, glyph_run["w"], glyph_run["h"])
+    from_width, from_height = fit_size(FONT, label, *measured_run(label))
     assert from_width == pytest.approx(16, abs=0.1)
+    assert from_height == pytest.approx(16, abs=0.25)
+
+
+@needs_chrome
+@needs_font
+def test_the_height_estimate_holds_when_kerning_differs():
+    from_width, from_height = fit_size(FONT, "Total balance", *measured_run("Total balance"))
     assert from_height == pytest.approx(16, abs=0.25)

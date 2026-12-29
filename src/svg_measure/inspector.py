@@ -189,9 +189,12 @@ def fit_size(font_path, label, width, height=None):
 
 def fit_fonts(font_path, pairs):
     try:
-        import PIL  # noqa: F401
+        from PIL import features
     except ImportError:
         sys.exit('--font needs Pillow: pip install "svg-measure[fonts]"')
+    if not features.check("raqm"):
+        print("note: Pillow has no libraqm, so kerning is ignored; for labels with kerned pairs"
+              " such as To or AV, trust the size from height")
     for pair in pairs:
         label, width, height = parse_label(pair)
         from_width, from_height = fit_size(font_path, label, width, height)
