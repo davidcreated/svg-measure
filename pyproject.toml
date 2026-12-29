@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "svg-measure"
+dynamic = ["version"]
+description = "Measure SVG design exports so coding agents build UI from exact numbers instead of screenshots"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "David Folorunsho-Roberts" }]
+keywords = ["svg", "design", "figma", "llm", "agents", "design-to-code", "ui"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Software Development :: User Interfaces",
+]
+dependencies = []
+
+[project.optional-dependencies]
+fonts = ["pillow>=9.2"]
+test = ["pytest>=7", "pillow>=9.2", "fonttools>=4.30"]
+
+[project.scripts]
+svg-inspect = "svg_measure.inspector:main"
+svg-extract = "svg_measure.extractor:main"
+
+[project.urls]
+Homepage = "https://github.com/davidcreated/svg-measure"
+Issues = "https://github.com/davidcreated/svg-measure/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "svg_measure.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
