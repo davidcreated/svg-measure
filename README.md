@@ -86,7 +86,7 @@ geometry.txt: 10 elements
    32.0    32.0    40.0    40.0    c  #e8f1fd      -                -      -
    45.0    43.0    18.0    14.0    r  -            #1e88e5        1.5      3
    52.0    55.0     6.0     0.0    p  -            #1e88e5        1.5      -
-   93.7    32.2    81.2    10.4    p  #667085      -                -      -
+   93.7    32.2    79.7    10.4    p  #667085      -                -      -
   119.5    33.2   108.2    24.4    p  #101828      -                -      -
   164.0    32.0   140.0    40.0    r  #1e88e5      -                -     12
   175.0    61.2    81.7    17.2    t  #ffffff      -                -      -     15px 700 Lato "Add money"
@@ -101,14 +101,22 @@ Reading it:
 - The other three labels are outlined, so their sizes come from fitting:
 
 ```console
-$ svg-inspect examples/card.svg --out card --font Lato-Regular.ttf --text "Total balance:81.2:10.4"
- 13.99px  'Total balance'  (width 81.2); 13.96px from height 10.4
 $ svg-inspect examples/card.svg --out card --font Lato-Bold.ttf --text "2,480.00:108.2:24.4" --text "View history:85:13.7"
+note: Pillow has no libraqm, so kerning is ignored; for labels with kerned pairs such as To or AV, trust the size from height
  27.99px  '2,480.00'  (width 108.2); 27.89px from height 24.4
  15.02px  'View history'  (width 85); 15.01px from height 13.7
 ```
 
-That's 14, 28 and 15px. Fit "View history" against the regular weight by mistake and the two estimates split:
+These runs were on a Mac, where Pillow is built without libraqm, so each one prints that note; it is left out of the blocks below. The amount is 28px and the link is 15px.
+
+"Total balance" was laid out with kerning, which pulls the "o" in under the "T". Without libraqm, Pillow sets the pair wider, so the width estimate comes out small while the height still gives 14:
+
+```console
+$ svg-inspect examples/card.svg --out card --font Lato-Regular.ttf --text "Total balance:79.7:10.4"
+ 13.74px  'Total balance'  (width 79.7); 13.96px from height 10.4
+```
+
+Fit "View history" against the regular weight by mistake and the two estimates split:
 
 ```console
 $ svg-inspect examples/card.svg --out card --font Lato-Regular.ttf --text "View history:85:13.7"
